@@ -1,0 +1,6 @@
+{
+  "name": "MineFindrr",
+  "description": "A retro-themed Minecraft server finder and directory with full Firebase integration, user roles, submission queues, and administrative tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

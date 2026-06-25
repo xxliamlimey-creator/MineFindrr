@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // User profile helper checks
+    function isAuth() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuth() && request.auth.uid == userId;
+    }
+    
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    
+    function isStaff() {
+      return isAuth() && (
+        getUserRole() == "owner" || 
+        getUserRole() == "admin" || 
+        getUserRole() == "manager"
+      );
+    }
+
+    // Users Collection rules
+    match /users/{userId} {
+      allow read: if isAuth();
+      allow create: if isAuth() && request.auth.uid == userId;
+      allow update: if isOwner(userId) || (isAuth() && getUserRole() == "owner");
+      allow delete: if isAuth() && getUserRole() == "owner";
+    }
+
+    // Servers Collection rules
+    match /servers/{serverId} {
+      // Anyone can browse approved servers
+      allow read: if resource.data.status == "approved" || isStaff();
+      
+      // Any logged-in user can submit a server (must be 'pending')
+      allow create: if isAuth() && request.resource.data.status == "pending";
+      
+      // Only administrators or moderators can update (approve) or delete listings
+      allow update, delete: if isStaff();
+    }
+  }
+}

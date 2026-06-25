@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-press-start: "Press Start 2P", "Courier New", Courier, monospace;
+  --font-silkscreen: "Silkscreen", "Courier New", Courier, monospace;
+  --font-vt323: "VT323", monospace;
+  --font-sans: "Inter", sans-serif;
+}
+
+/* Custom Minecraft Theme Styles */
+@layer utilities {
+  /* Pixelated solid borders */
+  .pixel-border-sm {
+    border: 2px solid #000000;
+  }
+  .pixel-border {
+    border: 4px solid #000000;
+    box-shadow: 
+      inset -4px -4px 0 0 #555555,
+      inset 4px 4px 0 0 #ffffff;
+  }
+  .pixel-border-yellow {
+    border: 4px solid #000000;
+    box-shadow: 
+      inset -4px -4px 0 0 #d97706,
+      inset 4px 4px 0 0 #fef08a;
+  }
+  .pixel-border-gray {
+    border: 4px solid #000000;
+    box-shadow: 
+      inset -4px -4px 0 0 #1e293b,
+      inset 4px 4px 0 0 #94a3b8;
+  }
+  .pixel-border-inset {
+    border: 4px solid #000000;
+    box-shadow: 
+      inset 4px 4px 0 0 #1e293b,
+      inset -4px -4px 0 0 #475569;
+  }
+  
+  /* Buttons - Minecraft Style */
+  .mc-btn {
+    image-rendering: pixelated;
+    font-family: var(--font-silkscreen);
+    font-weight: bold;
+    text-shadow: 2px 2px 0px #000000;
+    border: 4px solid #000000;
+    background-color: #8c8c8c;
+    box-shadow: 
+      inset -4px -4px 0px 0px #5c5c5c,
+      inset 4px 4px 0px 0px #b0b0b0;
+    color: #ffffff;
+    transition: all 0.05s ease-in-out;
+  }
+  
+  .mc-btn:hover {
+    background-color: #9c9c9c;
+    box-shadow: 
+      inset -4px -4px 0px 0px #6c6c6c,
+      inset 4px 4px 0px 0px #c0c0c0;
+    color: #ffffa0;
+  }
+  
+  .mc-btn:active {
+    box-shadow: 
+      inset 4px 4px 0px 0px #5c5c5c,
+      inset -4px -4px 0px 0px #b0b0b0;
+    padding-top: 2px;
+    padding-left: 2px;
+  }
+  
+  /* Golden Yellow Buttons - Premium Minecraft look */
+  .mc-btn-yellow {
+    image-rendering: pixelated;
+    font-family: var(--font-silkscreen);
+    font-weight: bold;
+    text-shadow: 2px 2px 0px #5c3b02;
+    border: 4px solid #000000;
+    background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+    box-shadow: 
+      inset -4px -4px 0px 0px #a16207,
+      inset 4px 4px 0px 0px #fef08a;
+    color: #ffffff;
+    transition: all 0.05s ease-in-out;
+  }
+  
+  .mc-btn-yellow:hover {
+    background: linear-gradient(180deg, #fde047 0%, #ca8a04 100%);
+    box-shadow: 
+      inset -4px -4px 0px 0px #854d0e,
+      inset 4px 4px 0px 0px #fef9c3;
+    color: #ffffea;
+  }
+  
+  .mc-btn-yellow:active {
+    box-shadow: 
+      inset 4px 4px 0px 0px #a16207,
+      inset -4px -4px 0px 0px #fef08a;
+    padding-top: 2px;
+    padding-left: 2px;
+  }
+
+  /* Red/Destructive Buttons - Minecraft Style */
+  .mc-btn-red {
+    image-rendering: pixelated;
+    font-family: var(--font-silkscreen);
+    font-weight: bold;
+    text-shadow: 2px 2px 0px #5c0202;
+    border: 4px solid #000000;
+    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+    box-shadow: 
+      inset -4px -4px 0px 0px #7f1d1d,
+      inset 4px 4px 0px 0px #fca5a5;
+    color: #ffffff;
+    transition: all 0.05s ease-in-out;
+  }
+  
+  .mc-btn-red:hover {
+    background: linear-gradient(180deg, #f87171 0%, #991b1b 100%);
+    box-shadow: 
+      inset -4px -4px 0px 0px #7f1d1d,
+      inset 4px 4px 0px 0px #fecaca;
+    color: #ffffea;
+  }
+  
+  .mc-btn-red:active {
+    box-shadow: 
+      inset 4px 4px 0px 0px #7f1d1d,
+      inset -4px -4px 0px 0px #fca5a5;
+    padding-top: 2px;
+    padding-left: 2px;
+  }
+
+  /* Green/Success Buttons - Minecraft Style */
+  .mc-btn-green {
+    image-rendering: pixelated;
+    font-family: var(--font-silkscreen);
+    font-weight: bold;
+    text-shadow: 2px 2px 0px #064e3b;
+    border: 4px solid #000000;
+    background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+    box-shadow: 
+      inset -4px -4px 0px 0px #14532d,
+      inset 4px 4px 0px 0px #86efac;
+    color: #ffffff;
+    transition: all 0.05s ease-in-out;
+  }
+  
+  .mc-btn-green:hover {
+    background: linear-gradient(180deg, #4ade80 0%, #166534 100%);
+    box-shadow: 
+      inset -4px -4px 0px 0px #14532d,
+      inset 4px 4px 0px 0px #bbf7d0;
+    color: #ffffea;
+  }
+  
+  .mc-btn-green:active {
+    box-shadow: 
+      inset 4px 4px 0px 0px #14532d,
+      inset -4px -4px 0px 0px #86efac;
+    padding-top: 2px;
+    padding-left: 2px;
+  }
+
+  /* Pixelated Panel Background */
+  .pixel-panel {
+    background-color: #c6c6c6;
+    border: 4px solid #000000;
+    box-shadow: 
+      inset -4px -4px 0px 0px #555555,
+      inset 4px 4px 0px 0px #ffffff;
+  }
+
+  .pixel-panel-dark {
+    background-color: #2e2e2e;
+    border: 4px solid #000000;
+    box-shadow: 
+      inset -4px -4px 0px 0px #151515,
+      inset 4px 4px 0px 0px #4d4d4d;
+  }
+
+  /* Pixel custom select & inputs */
+  .mc-input {
+    font-family: var(--font-silkscreen);
+    background-color: #000000;
+    color: #ffffff;
+    border: 4px solid #555555;
+    box-shadow: 
+      inset 4px 4px 0px 0px #000000,
+      4px 4px 0px 0px #222222;
+    padding: 8px 12px;
+  }
+  .mc-input:focus {
+    outline: none;
+    border-color: #ffffff;
+  }
+
+  /* Dirt/Stone style tiled backgrounds if needed */
+  .bg-dirt {
+    background-image: 
+      linear-gradient(45deg, #865439 25%, transparent 25%), 
+      linear-gradient(-45deg, #865439 25%, transparent 25%), 
+      linear-gradient(45deg, transparent 75%, #865439 75%), 
+      linear-gradient(-45deg, transparent 75%, #865439 75%);
+    background-size: 40px 40px;
+    background-color: #5c3d2e;
+  }
+
+  .bg-stone {
+    background-color: #737373;
+    background-image: radial-gradient(#525252 20%, transparent 20%),
+                      radial-gradient(#525252 20%, transparent 20%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+}
+
+/* Custom Minecraft/pixel-themed styling */
+body {
+  background-color: #1a1a1a;
+  background-image: radial-gradient(#2a2a2a 2px, transparent 2px);
+  background-size: 32px 32px;
+  color: #f3f4f6;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  image-rendering: pixelated;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 16px;
+}
+::-webkit-scrollbar-track {
+  background: #222222;
+  border-left: 4px solid #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #8c8c8c;
+  border: 4px solid #000000;
+  box-shadow: inset -4px -4px 0px #5c5c5c, inset 4px 4px 0px #b0b0b0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #acacac;
+}
